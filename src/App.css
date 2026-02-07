@@ -1,0 +1,312 @@
+/* Color Palette */
+:root {
+  --color-green-400: hsl(172, 67%, 45%);
+  --color-green-900: hsl(183, 100%, 15%);
+  --color-grey-500: hsl(186, 14%, 43%);
+  --color-grey-400: hsl(184, 14%, 56%);
+  --color-grey-200: hsl(185, 41%, 84%);
+  --color-grey-50: hsl(189, 47%, 97%);
+  --color-white: hsl(0, 100%, 100%);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Space Mono', monospace;
+  background-color: hsl(185, 41%, 84%);
+  color: var(--color-green-900);
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 2rem 1rem;
+}
+
+.container {
+  width: 100%;
+  max-width: 920px;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 2rem;
+  letter-spacing: 3px;
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.calculator {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  background-color: var(--color-white);
+  padding: 2rem;
+  border-radius: 1.5rem;
+  box-shadow: 0 2.5rem 5rem -2rem rgba(0, 0, 0, 0.1);
+}
+
+.inputs {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.input-group label {
+  font-size: 1rem;
+  color: var(--color-green-900);
+  font-weight: 700;
+}
+
+.input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input-icon {
+  position: absolute;
+  left: 1rem;
+  font-size: 1.5rem;
+  pointer-events: none;
+}
+
+.input {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  padding-left: 2.5rem;
+  font-size: 1.5rem;
+  font-family: 'Space Mono', monospace;
+  font-weight: 700;
+  border: none;
+  background-color: var(--color-grey-50);
+  color: var(--color-green-900);
+  border-radius: 0.5rem;
+  text-align: right;
+  transition: background-color 0.2s;
+}
+
+.input:focus {
+  outline: none;
+  background-color: hsl(172, 67%, 90%);
+}
+
+.input::placeholder {
+  color: var(--color-grey-400);
+}
+
+/* Tip Selector */
+.tip-buttons {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+.tip-btn {
+  padding: 0.75rem 1rem;
+  font-size: 1.5rem;
+  font-family: 'Space Mono', monospace;
+  font-weight: 700;
+  border: none;
+  border-radius: 0.5rem;
+  background-color: var(--color-green-900);
+  color: var(--color-white);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.tip-btn:hover {
+  background-color: hsl(172, 67%, 50%);
+}
+
+.tip-btn.active {
+  background-color: var(--color-green-400);
+  color: var(--color-green-900);
+}
+
+.custom-input-wrapper {
+  grid-column: 3;
+}
+
+.custom-input {
+  padding-left: 1rem !important;
+  text-align: center !important;
+  background-color: var(--color-grey-50) !important;
+  color: var(--color-green-900) !important;
+}
+
+.custom-input::placeholder {
+  color: var(--color-grey-400);
+}
+
+.custom-input:focus {
+  background-color: hsl(172, 67%, 90%) !important;
+}
+
+/* Results Section */
+.results-section {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  background-color: var(--color-green-900);
+  padding: 2rem;
+  border-radius: 1rem;
+}
+
+.results {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.result-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.result-label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.result-title {
+  font-size: 1rem;
+  color: var(--color-white);
+  font-weight: 700;
+}
+
+.result-subtitle {
+  font-size: 0.875rem;
+  color: hsl(172, 67%, 45%);
+  opacity: 0.7;
+}
+
+.result-value {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--color-green-400);
+}
+
+/* Reset Button */
+.reset-btn {
+  padding: 0.75rem 1rem;
+  font-size: 1.25rem;
+  font-family: 'Space Mono', monospace;
+  font-weight: 700;
+  border: none;
+  border-radius: 0.5rem;
+  background-color: var(--color-green-400);
+  color: var(--color-green-900);
+  cursor: pointer;
+  transition: all 0.2s;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.reset-btn:hover {
+  background-color: hsl(172, 67%, 65%);
+}
+
+/* Attribution */
+.attribution {
+  font-size: 0.6875rem;
+  text-align: center;
+  margin-top: 2rem;
+  color: var(--color-grey-500);
+}
+
+.attribution a {
+  color: var(--color-green-400);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.attribution a:hover {
+  color: var(--color-green-900);
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  .calculator {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    padding: 1.5rem;
+  }
+
+  .header {
+    margin-bottom: 1.5rem;
+  }
+
+  .tip-buttons {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .custom-input-wrapper {
+    grid-column: auto;
+  }
+
+  .result-value {
+    font-size: 2rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .app {
+    padding: 1rem;
+  }
+
+  .calculator {
+    padding: 1.5rem;
+  }
+
+  .header {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .input-group label {
+    font-size: 0.875rem;
+  }
+
+  .input {
+    font-size: 1.25rem;
+    padding: 0.5rem 0.75rem;
+    padding-left: 2rem;
+  }
+
+  .tip-btn {
+    font-size: 1.125rem;
+    padding: 0.5rem 0.75rem;
+  }
+
+  .results-section {
+    padding: 1.5rem;
+    gap: 1.5rem;
+  }
+
+  .result-value {
+    font-size: 1.75rem;
+  }
+
+  .reset-btn {
+    font-size: 1rem;
+    padding: 0.5rem 0.75rem;
+  }
+}
